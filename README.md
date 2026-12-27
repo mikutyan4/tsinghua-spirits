@@ -1,5 +1,14 @@
 # 清华园精灵联赛
 
+<p align="center">
+  <a href="https://github.com/mikutyan4/tsinghua-spirits/releases/download/v9/tsinghua-spirits-v9.html"><img src="docs/download.svg" width="580" alt="下载 HTML，双击开玩 · V9 神兽之契 · 约 45 MB"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/mikutyan4/tsinghua-spirits/releases/download/v9/tsinghua-spirits-v9.html">直接下载 tsinghua-spirits-v9.html</a></strong><br>
+  电脑上下载这一个文件，双击即可离线游玩。无需安装、解压或启动服务器。
+</p>
+
 在二校门选一位入学搭档，骑车去万泉河边找同窗，带着三人队挑战 21 位系主任。集齐院徽后，到工字厅参加最后一场「答辩」。
 
 这是一个用 Three.js 制作的 **3D 单人浏览器游戏**。普通同窗从本科读到博士，每次升学都会改变形态。加上四季神兽，V9「神兽之契」共有 **152 种伙伴、456 个三维形态**。
@@ -10,7 +19,12 @@
 
 ## 快速开始
 
-使用支持 WebGL 2 和 `DecompressionStream` 的现代浏览器。仓库自带引擎、校园场景和游戏素材。运行游戏无需注册账号、配置密钥或安装 npm 依赖。
+1. [下载离线游戏 HTML](https://github.com/mikutyan4/tsinghua-spirits/releases/download/v9/tsinghua-spirits-v9.html)（约 45 MB）。也可以在 [Releases](https://github.com/mikutyan4/tsinghua-spirits/releases/tag/v9) 的 **Assets** 里选择 `.html` 文件。
+2. 在下载目录双击 `tsinghua-spirits-v9.html`。若系统打开了文本编辑器，右键选择「打开方式」，选 Chrome 或 Edge 等支持 WebGL 2 和 `DecompressionStream` 的现代浏览器。
+3. 在二校门选一位搭档，点击「一起入学」。画面卡顿时可按 **H** 切换到流畅画质。
+
+<details>
+<summary>开发者选项 · 从源码构建或运行本地服务</summary>
 
 [下载源码 ZIP](https://github.com/mikutyan4/tsinghua-spirits/archive/refs/heads/main.zip) 并解压，或用 Git 获取源码。
 
@@ -19,7 +33,7 @@ git clone https://github.com/mikutyan4/tsinghua-spirits.git
 cd tsinghua-spirits
 ```
 
-### 离线游玩
+### 构建单文件 HTML
 
 在项目根目录使用 Python 3 打包，只需标准库。
 
@@ -38,6 +52,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 分文件入口 `index.html` 需要通过 HTTP 加载校园数据。若画面卡顿，可从[流畅模式](http://127.0.0.1:8000/?low)进入，或在游戏手册里切换画质。静态托管时，请保持 `index.html`、`src/`、`campus/`、`art/` 的相对路径，并保留许可与署名。
+
+</details>
 
 ## 第一天怎么玩
 

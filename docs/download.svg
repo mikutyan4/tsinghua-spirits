@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="112" viewBox="0 0 580 112" role="img" aria-labelledby="label">
+  <title id="label">下载 HTML，双击开玩 · V9 神兽之契 · 约 45 MB · 离线版</title>
+  <defs>
+    <linearGradient id="purple" x2="1" y2="0.4">
+      <stop stop-color="#432077"/>
+      <stop offset=".58" stop-color="#6935b1"/>
+      <stop offset="1" stop-color="#502384"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="5" width="578" height="106" rx="24" fill="#301456"/>
+  <rect x="1" y="1" width="578" height="105" rx="24" fill="url(#purple)" stroke="#ac86ec" stroke-width="2"/>
+  <circle cx="65" cy="53" r="35" fill="#ffdb86"/>
+  <path d="M65 32v29m-13-12 13 13 13-13M46 63v8h38v-8" fill="none" stroke="#422172" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <text x="313" y="52" font-size="34" font-weight="800" fill="#fff">下载 HTML，双击开玩</text>
+    <text x="313" y="82" font-size="19" font-weight="600" fill="#ffeaaf">V9 神兽之契　·　约 45 MB　·　离线版</text>
+  </g>
+  <path d="M527 25q1 17 15 18-14 1-15 18-1-17-15-18 14-1 15-18M544 61q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10" fill="#ffe19b"/>
+</svg>

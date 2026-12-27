@@ -1,5 +1,6 @@
 """Build a self-contained, offline HTML from this repository with Python 3."""
 import base64
+import html
 import json
 import re
 from pathlib import Path
@@ -27,6 +28,10 @@ def script(match):
 
 def bundle():
     doc = (ROOT / "index.html").read_text(encoding='utf-8')
+    # Keep the copyright and asset notices with the standalone download.
+    notices = '\n'.join((ROOT / name).read_text(encoding='utf-8')
+                        for name in ('LICENSE', 'THIRD_PARTY.md'))
+    doc = doc.replace('</body>', f'<template id="notices"><pre>{html.escape(notices)}</pre></template>\n</body>')
     css = (ROOT / "src/style.css").read_text(encoding='utf-8')
     css = re.sub(r'url\("\.\./([\w./-]+)"\)', lambda m: 'url("' + data_url(ROOT / m[1]) + '")', css)
     doc = doc.replace('<link rel="stylesheet" href="src/style.css">', f'<style>{css}</style>')

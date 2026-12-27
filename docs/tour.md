@@ -114,7 +114,7 @@
 
 首次进入可先选搭档查看最终形态，点「演练」试招。进入校园后按 **H** 或点右上角「攻略」，再点「从入学到夺冠」查看当前队伍的路线建议。
 
-- **离线游玩**　用支持 WebGL 2 的桌面浏览器打开单文件 `tsinghua-spirits-v9.html`。在项目根目录运行 `python3 build.py`，再打开 `build/tsinghua-spirits-v9.html`。构建只用 Python 标准库。
+- **[下载离线版 HTML，双击开玩](https://github.com/mikutyan4/tsinghua-spirits/releases/download/v9/tsinghua-spirits-v9.html)**　用电脑下载 `tsinghua-spirits-v9.html`（约 45 MB），双击后选择入学搭档。游戏资源已经打包在文件里。
 - **开发调试**　在项目根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 [本机游戏入口](http://127.0.0.1:8000/)。分文件入口 `index.html` 需要静态服务器。
 - **静态托管**　将 `index.html`、`art/`、`src/` 和 `campus/` 按当前相对路径放在站点内。前端依赖均已随源码提供。另请保留 [许可](../LICENSE) 和 [素材说明](../THIRD_PARTY.md)。
 - **性能**　在手册里切换精细或流畅画质。也可以在网址末尾加 `?low` 以流畅画质启动。桌面建议开启硬件加速。
