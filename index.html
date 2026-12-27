@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241440">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23432176%27/%3E%3Cpath d=%27M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2%27 fill=%27%23ffe392%27/%3E%3C/svg%3E">
+<title>清华园精灵联赛 · 同窗奇遇</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/annual.css">
+<link rel="stylesheet" href="src/doubles.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="13" rx="3"/><path d="M2 13h20M9 8V6a3 3 0 0 1 6 0v2m-6 5v3h6v-3"/></symbol>
+<symbol id="gate" viewBox="0 0 64 58"><path d="M2 54h60M4 50h10m4 0h8m12 0h8m4 0h10M7 47V32h5v15m8 0V21h4v26m16 0V21h4v26m8 0V32h5v15M5 29h9v-4l5-5m26 0 5 5v4h9M16 18h32m-31-4h30V9H17zM21 8V5h22v3M26 47V34a6 6 0 0 1 12 0v13M12 41v-3a4 4 0 0 1 8 0v3m24 0v-3a4 4 0 0 1 8 0v3M29 21h6"/></symbol>
+<symbol id="wings" viewBox="0 0 24 24"><path d="M2 18Q6 4 22 4L17 10H11L15 12L11 15H7L2 20Z"/></symbol>
+<symbol id="cycle"  viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="4"/><circle cx="19" cy="16.5" r="4"/><path d="M5 16.5 9.5 8h7l-5 8.5H5m6.5 0L8.5 5.5H6M19 16.5 15 4h4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h4m4 0h1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.1 2.1M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="sunset" viewBox="0 0 24 24"><path d="M1 17h22M4 21h16M6 17a6 6 0 0 1 12 0M12 4v3M3 8l2 2m14 0 2-2M2 13h1m18 0h1"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m6 13 1-4 5-2 3 5 4 1m-7-6-2 7 5 3 1 5m-6-8-1 4-4 4"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="trail" viewBox="0 0 24 24"><circle cx="5" cy="18.5" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><path d="M7.5 18.5H17a3.25 3.25 0 0 0 0-6.5H7a3.25 3.25 0 0 1 0-6.5h9.5"/></symbol>
+<symbol id="audible" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4h14v17M9 21V8h6v13M9 8a3 3 0 0 1 6 0M12.8 14h.2"/></symbol>
+<symbol id="runTour" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4.2V20l13-8z"/></symbol>
+<symbol id="pauseTour" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+</defs></svg>
+
+<canvas id="world" tabindex="0" aria-label="清华园游戏地图，拖动环顾"></canvas>
+<div id="field" hidden>
+ <div id="labels"></div>
+ <div id="bar"></div>
+ <div id="hunt" hidden></div>
+ <div id="omen" hidden></div>
+ <button id="enterBuilding" data-do="enterDoor" hidden></button>
+ <button id="nearby" data-do="nearby" hidden></button>
+ <button data-do="map" id="radar" aria-label="校园地图"><canvas id="mini" width="330" height="330"></canvas></button>
+ <button id="meet" data-do="meet" hidden></button>
+ <div id="stick"><i></i></div>
+ <button id="jump" class="touchKey">跳跃</button>
+ <button id="sprint" class="touchKey">跑步</button>
+ <div id="keys">WASD 移动　Shift 奔跑　拖动环看　空格跳跃</div>
+</div>
+<div id="finder" hidden></div>
+<div id="outing" tabindex="-1" hidden></div>
+<div id="fight" hidden><canvas id="arena"></canvas><div id="stats"></div><div id="moves"></div><div id="impact"></div></div>
+<div id="overlay" role="dialog" aria-modal="true" hidden></div>
+<div id="note" role="status"></div>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+<div id="loading"><div><svg><use href="#gate"/></svg><h2>清华园精灵联赛</h2><div id="meter"><i></i></div><div id="progress">准备入学</div></div></div>
+<div hidden><button id="sound"><svg><use href="#silent"/></svg></button><button id="audioMode"></button><input type="range" id="volume"></div>
+<script>const ASSETS={}</script><script src="campus/three.js"></script><script src="campus/inscription.js"></script><script src="campus/zijingSkyline.js"></script><script src="campus/northSports.js"></script><script src="campus/studentcenter.js"></script><script src="campus/management.js"></script><script src="campus/arts.js"></script><script src="campus/heritage.js"></script><script src="campus/surfaces.js"></script><script src="campus/studio.js"></script>
+<script src="campus/finish.js"></script><script src="campus/reflections.js"></script>
+<script src="campus/landscape.js"></script><script src="campus/trees.js"></script><script src="campus/garden.js"></script><script src="campus/architecture.js"></script><script src="campus/bridges.js"></script><script src="campus/curbs.js"></script><script src="campus/bikes.js"></script><script src="campus/sidewalk.js"></script><script src="campus/waterplants.js"></script><script src="campus/understory.js"></script><script src="campus/rohm.js"></script><script src="campus/teaching.js"></script><script src="campus/sports.js"></script><script src="campus/grounds.js"></script><script src="campus/faculty.js"></script><script src="campus/sundial.js"></script><script src="campus/courts.js"></script><script src="campus/dining.js"></script><script src="campus/gates.js"></script><script src="campus/researchHalls.js"></script><script src="campus/gongHall.js"></script><script src="campus/landmarks.js"></script><script src="campus/plaza.js"></script><script src="campus/pond.js"></script><script src="campus/paving.js"></script><script src="campus/streetlife.js"></script><script src="campus/ambience.js"></script><script src="campus/trails.js"></script><script src="campus/optics.js"></script><script src="campus/exhibits.js"></script><script src="campus/sunlight.js"></script>
+<script src="src/spots.js"></script>
+<script src="src/secretSites.js"></script>
+<script src="src/ecology.js"></script>
+<script src="src/fauna1.js"></script>
+<script src="src/fauna2.js"></script>
+<script src="src/fauna3.js"></script>
+<script src="src/fauna4.js"></script>
+<script src="src/fauna5.js"></script>
+<script src="src/fauna6.js"></script>
+<script src="src/guardians.js"></script>
+<script src="src/models.js"></script>
+<script src="src/viewer.js"></script>
+<script src="src/spectacle.js"></script>
+<script src="src/cast0.js"></script>
+<script src="src/cast1.js"></script>
+<script src="src/cast2.js"></script>
+<script src="src/cast3.js"></script>
+<script src="src/cast4.js"></script>
+<script src="src/cast5.js"></script>
+<script src="src/cast6.js"></script>
+<script src="src/cast7.js"></script>
+<script src="src/arena.js"></script>
+<script src="src/halls.js"></script>
+<script src="src/canteen.js"></script>
+<script src="src/tactics.js"></script>
+<script src="src/studioKit.js"></script>
+<script src="src/studioRoom.js"></script>
+<script src="src/opticsLab.js"></script>
+<script src="src/formGames.js"></script>
+<script src="src/engineeringGames.js"></script>
+<script src="src/logicGames.js"></script>
+<script src="src/artsGames.js"></script>
+<script src="src/studioEvents.js"></script>
+<script src="src/season.js"></script>
+<script src="src/honors.js"></script>
+<script src="campus/publicArt.js"></script>
+<script src="campus/riverbanks.js"></script><script src="campus/districtSigns.js"></script><script src="campus/pocketArt.js"></script>
+<script src="src/scenicViews.js"></script>
+<script src="src/fieldSkills.js"></script>
+<script src="src/expeditions.js"></script>
+<script src="src/doubles.js"></script>
+<script src="src/yearWheel.js"></script>
+<script src="src/individuals.js"></script>
+<script src="src/league.js"></script>
+<script src="src/cycling.js"></script>
+<script src="src/handlebars.js"></script>
+<script src="src/campusFlight.js"></script>
+<script src="src/campusSwim.js"></script>
+<script src="src/fieldWorks.js"></script>
+<script src="src/fieldRoute.js"></script>
+<script src="src/fieldEffects.js"></script>
+<script src="src/campusPress.js"></script>
+<script src="src/avatarMotion.js"></script>
+<script src="src/avatarBike.js"></script>
+<script src="src/avatarCamera.js"></script>
+<script src="src/wildPlaces.js"></script>
+<script src="src/field.js"></script>
+<script src="src/moonpond.js"></script>
+<script src="src/relay.js"></script>
+<script src="src/labA.js"></script>
+<script src="src/labB.js"></script>
+<script src="src/labC.js"></script>
+<script src="src/rover.js"></script>
+<script src="src/speedway.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/birding.js"></script>
+<script src="src/outing.js"></script>
+<script src="src/sportsTrails.js"></script>
+<script src="src/dormTrails.js"></script>
+<script src="campus/wenting.js"></script>
+<script src="src/showRooms.js"></script>
+<script src="src/livingRooms.js"></script>
+<script src="src/studyRooms.js"></script>
+<script src="src/cafeRoom.js"></script>
+<script src="src/courseRoom.js"></script>
+<script src="src/packingRoom.js"></script>
+<script src="src/namedBuildings.js"></script>
+<script src="src/doors.js"></script>
+<script src="src/campusGuide.js"></script>
+<script src="src/secretBeacon.js"></script>
+<script src="src/secretHunt.js"></script>
+<script src="src/weatherFX.js"></script>
+<script src="src/vault.js"></script>
+<script src="src/collection.js"></script>
+<script src="src/pact.js"></script>
+<script src="src/almanac.js"></script>
+<script src="src/doublesUI.js"></script>
+<script src="src/game.js"></script>
+<script src="campus/walk.js"></script>
+</body></html>

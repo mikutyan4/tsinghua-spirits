@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>同窗图鉴 · 头像烘焙</title>
+<style>
+body{background:#edf0f5;font:16px/1.55 system-ui;color:#352747;margin:30px auto;max-width:1150px}
+button{background:#503879;color:#fff;padding:12px;font:inherit;border-radius:12px;border:0}
+canvas{display:block;max-width:100%;margin-top:1em}
+</style>
+<h2>同窗图鉴 · 头像烘焙</h2>
+<button id="draw">重绘 147 个头像</button> <span id="status"></span>
+<button id="guardian">下载神兽头像</button>
+<button id="poster">下载完整图鉴</button> <button id="first">下载初代图鉴</button>
+<canvas id="sheet"></canvas>
+<script src="../campus/three.js"></script>
+<script src="../src/fauna1.js"></script><script src="../src/fauna2.js"></script>
+<script src="../src/fauna3.js"></script><script src="../src/fauna4.js"></script>
+<script src="../src/fauna5.js"></script><script src="../src/fauna6.js"></script>
+<script src="../src/guardians.js"></script>
+<script src="../src/spots.js"></script>
+<script src="../src/secretSites.js"></script>
+<script src="../src/ecology.js"></script>
+<script src="../src/studioKit.js"></script>
+<script src="../src/studioRoom.js"></script>
+<script src="../src/opticsLab.js"></script>
+<script src="../src/canteen.js"></script>
+<script src="../src/tactics.js"></script>
+<script src="../src/formGames.js"></script>
+<script src="../src/engineeringGames.js"></script>
+<script src="../src/logicGames.js"></script>
+<script src="../src/artsGames.js"></script>
+<script src="../src/studioEvents.js"></script>
+<script src="../src/season.js"></script>
+<script src="../src/honors.js"></script>
+<script src="../campus/publicArt.js"></script>
+<script src="../src/scenicViews.js"></script>
+<script src="../src/fieldSkills.js"></script>
+<script src="../src/expeditions.js"></script>
+<script src="../src/doubles.js"></script>
+<script src="../src/yearWheel.js"></script>
+<script src="../src/individuals.js"></script>
+<script src="../src/league.js"></script>
+
+<script src="../src/models.js"></script>
+<script>
+const T=THREE, scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,20);
+camera.position.set(0,0,8);
+const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+r.setSize(412,412);
+const key=new T.DirectionalLight(0xfff4df,2.36),rim=new T.DirectionalLight(0xa8cfff,2.18);
+key.position.set(4,5,4);rim.position.set(-3,4,-4);
+scene.add(key,rim,new T.HemisphereLight(0xfff9fc,0xffe0e6,1.72));
+const sheet=document.querySelector('#sheet'),statusEl=document.querySelector('#status');
+const ctx=sheet.getContext('2d');
+function pose(id,stage,angle){
+  const model=createFamiliar(T,id,stage);
+  model.userData.animate(1.17);
+  model.rotation.set(.11,angle??model.userData.portraitYaw,0,'XYZ');
+  const box=new T.Box3().setFromObject(model,true);
+  const size=box.getSize(new T.Vector3());
+  model.position.sub(box.getCenter(new T.Vector3()));
+  model.scale.setScalar(1.89/Math.max(size.x,size.y));
+  model.position.multiplyScalar(model.scale.x);
+  scene.add(model);r.render(scene,camera);
+  scene.remove(model)
+}
+function poster(compact=false){
+ // Same meshes as the game, arranged by department for print or sharing.
+ const unit=202,rows=compact?3:21,left=compact?38:154,top=compact?148:198;
+ const stride=compact?262:246;
+ sheet.width=left+7*unit+38;sheet.height=top+rows*stride+78;
+ const W=sheet.width,H=sheet.height;
+ const fill=(c,x,y,w,h,r=0)=>{
+  ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
+ };
+ const text=(s,x,y,c,n,b=false,align='center')=>{
+  ctx.fillStyle=c;ctx.textAlign=align;
+  ctx.font=(b?'bold ':'')+n+'px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(s,x,y)
+ };
+ fill('#f7f4fa',0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,W,0);
+ bg.addColorStop(0,'#311749');bg.addColorStop(1,'#674494');
+ fill(bg,0,0,W,118);
+ text('清华园精灵联赛',42,72,'#fff',42,true,'left');
+ text('✦',380,69,'#ffdc83',34);
+ text(compact?'院系图鉴　·　初代 21 种':'同窗图鉴　·　147 种最终形态',424,69,'#ffe6a6',28,true,'left');
+ text(compact?'3D  模型预览':'21 个院系　 /　 7 个生态群　 /　 441 个形态',W-45,69,'#f2e5ff',23,false,'right');
+ if(!compact)Ecology.families.forEach((s,j)=>{
+  text(s,left+(j+.5)*unit,170,'#503476',24,true)
+ });
+ ctx.imageSmoothingQuality='high';
+ for(let i=0;i<rows;i++){
+  const y=i*stride+top;
+  if(!compact){
+   const b=League.book[i];
+   fill(b.color,30,y+89,106,50,18);
+   text(b.dept,83,y+123,'white',25,true)
+  }
+  for(let j=0;j<7;j++){
+   const x=left+j*unit,id=compact?i*7+j:j*21+i,b=League.book[id];
+   fill('#ffffff',x+4,y,unit-8,stride-9,17);
+   const width=compact?183:164;
+   pose(id,2);
+   ctx.drawImage(r.domElement,x+(unit-width)/2,y+7,width,width);
+   text(b.names[2],x+unit/2,y+stride-52,'#261939',23,true);
+   text(compact?b.dept:b.ult,x+unit/2,y+stride-24,b.color,18,true)
+  }
+ }
+ text(compact?'原创校园游戏    /    终阶形态':'同一行是同一院系  ·  下行小字为专属招式  ·  Lv.12 解锁最终形态',45,H-32,'#76618f',21,false,'left');
+ text('清华园   ✦   02',W-45,H-32,'#533a7a',22,true,'right');
+ return sheet.toDataURL('image/jpeg',.94)
+}
+async function generate(start=0,end=147,cols=7,unit=160,stage=2,angle){
+ sheet.width=cols*unit;sheet.height=Math.ceil((end-start)/cols)*unit;
+ ctx.imageSmoothingQuality='high';
+ for(let id=start;id<end;id++){
+  pose(id,stage,angle);
+  const i=id-start;
+  ctx.drawImage(r.domElement,i%cols*unit,Math.floor(i/cols)*unit,unit,unit);
+  if(i%7===6){statusEl.textContent=id+1+' / '+end;await new Promise(resolve=>setTimeout(resolve,0))}
+ }
+ statusEl.textContent='已生成';
+ return sheet.toDataURL('image/png')
+}
+for(const id of ['poster','first'])document.getElementById(id).onclick=()=>{
+ const a=document.createElement('a');a.href=poster(id==='first');
+ a.download=id+'.jpg';a.click()
+};
+document.querySelector('#guardian').onclick=async ()=>{
+ const link=document.createElement('a');
+ link.href=await generate(147,152,5,192);link.download='guardians.png';link.click()
+};
+document.querySelector('#draw').onclick=async e=>{
+ const b=e.currentTarget;b.disabled=true;
+ const link=document.createElement('a');
+ try{link.href=await generate();link.download='models.png';link.click()}finally{b.disabled=false}
+};
+</script>
+</html>

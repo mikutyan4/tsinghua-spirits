@@ -1,0 +1,126 @@
+/* Seasonal almanac and individual dossiers */
+.yearWindow .body{background:linear-gradient(#fffbf1,#fbf9fa)}
+.yearHead,.tokens,.seasonTile,.guestTile,.geneOpen,.runes{display:flex;align-items:center}
+.yearHead,.guestTile,.geneOpen{justify-content:space-between;gap:10px}
+.tokens{gap:6px;flex-wrap:wrap}
+.tokens span{border:1px dashed #d9ccc1;color:#8c808f;padding:5px 12px;border-radius:16px;font-size:13px}
+.tokens .lit{border:1px solid var(--season);background:var(--season);color:white}
+.pairJump{color:white;background:var(--plum);padding:10px 18px;border-radius:24px;font-weight:bold}
+.seasonTiles{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:15px 0}
+.s0{--s:#096c56;--petal:#d1f1dc}
+.s1{--s:#6042a8;--petal:#e4deff}
+.s2{--s:#a24d13;--petal:#ffe5ae}
+.s3{--s:#185684;--petal:#d6eeff}
+.s4{--s:#52246f;--petal:#eedcf3}
+.seasonTile,.guestTile{white-space:normal;text-align:left;border-radius:18px;border:1px solid var(--petal);padding:13px 15px;background:linear-gradient(120deg,var(--petal),#fff);color:var(--s)}
+.seasonTile:hover,.guestTile:hover{box-shadow:inset 0 0 0 1px currentColor}
+.seasonTile>span{flex:none;display:grid;place-items:center;height:43px;aspect-ratio:1;border-radius:50%;background:var(--s);color:#fff;font:bold 21px var(--serif);outline:1px solid #ffffff59;outline-offset:-4px}
+.seasonTile div,.guestTile span{flex:1;display:grid;gap:2px}
+.seasonTile small,.guestTile small{color:#635772}
+.seasonTile b,.guestTile b{font:700 18px var(--serif)}
+.seasonTile em,.guestTile em{font-weight:600;line-height:1.6;font-style:normal;font-size:12px}
+.seasonTile.s4{grid-column:span 2;background:radial-gradient(ellipse at right bottom,#976dca 0%,#583482 42%,#31204c 99%);color:#ffe7a7}
+.seasonTile.s4 small{color:#f3deff}
+.seasonTile.s4>span{background:#f3d591;color:#3e245e}
+.forecast{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.forecast button{background:white;color:#62497e;border:1px solid var(--line);border-radius:16px;display:grid;gap:2px;padding:9px 2px;font-size:12px;min-width:0}
+.forecast b{font:23px system-ui}
+.forecast em{font-size:11px;height:17px;font-style:normal;color:#16725b}
+.forecast button:is(:hover,.on){background:var(--plum);color:white}
+.forecast button:is(:hover,.on) em{color:var(--gold)}
+.guestTile{--s:#136d72;--petal:#e1f4ef;width:100%;padding-block:6px}
+.guestTile span{margin-left:6px}
+.godView,.geneView{position:relative;border-radius:18px;background:radial-gradient(ellipse at center,#fffdf9 25%,var(--petal,#e5dcfb));margin-bottom:10px}
+.godView canvas,.geneView canvas{width:100%;display:block;height:clamp(156px,31vh,265px);cursor:grab;touch-action:none}
+.godView>b,.geneView>b{position:absolute;bottom:8px;left:9px;padding:3px 10px;background:var(--s,#42276d);color:white;border-radius:12px;pointer-events:none;font-size:12px}
+.godSheet blockquote{padding:10px 14px;font-size:14px;line-height:1.8;color:#473956;background:#f7eede;border-left:3px solid #d59942;margin:8px 0 12px}
+.godSheet .body>small{display:block;color:var(--muted);margin-top:12px}
+.geneHint,.geneOpen{font-size:13px;padding:10px 14px;border-radius:12px;color:#533482;margin:8px 0;background:#f0ecf8}
+.geneOpen{width:100%;flex-wrap:wrap}
+.gilded{background:linear-gradient(124deg,#fff2bc,#fffbe9,#d2faf8);color:#724110;box-shadow:inset 0 0 0 1px #eab852}
+.geneWindow{width:min(790px,100%)}
+.albumSplit{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.albumSplit section>small{color:#746587}
+.albumSplit label{font-size:12px;display:flex;align-items:center;gap:12px;margin-top:8px}
+.albumSplit label i{background:#eee6e5;flex:1;height:7px;border-radius:9px}
+.albumSplit label em{height:100%;display:block;background:linear-gradient(90deg,#8352b4,#e4a54b);border-radius:9px}
+.copies{max-height:36vh;overflow:auto;display:grid;gap:7px}
+.copies button{padding:12px;border-radius:14px;background:#edeaf4;justify-content:space-between;white-space:normal}
+.copies .on{background:#53387d;color:white}
+#omen{display:flex;align-items:center;gap:10px;border-radius:36px;padding:5px 7px 5px 13px;background:#21183aef;border:1px solid #ffe4ac;position:absolute;bottom:14px;left:50%;translate:-50% 0;box-shadow:var(--shade);white-space:nowrap}
+#omen i{display:grid;place-items:center;width:26px;aspect-ratio:1;background:#ffffff1f;color:#ffe190;border-radius:50%;font:700 18px Arial}
+#omen div{display:grid;font-size:13px}
+#omen small{color:#ffdf9e;font-size:11px}
+#omen button{background:#ffdb9a;color:#32204f;padding:7px 12px;border-radius:24px;font-weight:700;font-size:13px}
+#omen button:disabled{opacity:1;color:#d6f9ef;background:#ffffff15}
+#field:has(#omen:not([hidden])) :is(#keys,.skyTips){display:none}
+#field:has(#omen:not([hidden])) #meet{bottom:max(11%,77px)}
+#field:has(#omen:not([hidden]) button:enabled) #meet kbd{display:none}
+.riding #omen{bottom:82px}
+.vault{text-align:center}
+.vault canvas{display:block;width:100%;height:min(46vh,435px);border-radius:18px;cursor:pointer}
+.vault .runes{justify-content:center;gap:9px}
+.vault .runes button{background:var(--petal);color:var(--s);border-radius:24px;padding:8px 19px;font-weight:700}
+.vault .runes .lit{background:var(--s);color:white}
+.vault .primary{max-width:320px}
+@media(max-width:825px){
+ .seasonTiles{grid-template-columns:repeat(2,1fr)}
+ .seasonTile{padding:10px}
+ .albumSplit{gap:12px}
+}
+@media(max-width:600px){
+ .seasonTiles{gap:6px;margin-block:10px}
+ .seasonTile{gap:4px;padding:8px 6px}
+ .seasonTile b{font-size:15px}
+ .seasonTile small,.seasonTile em{font-size:10px}
+ .seasonTile>span{height:27px;font-size:15px}
+ .forecast{gap:3px}
+ .forecast button,.forecast small{font-size:10px}
+ .forecast em{font-size:9px}
+ .forecast b{font-size:18px}
+ .forecast button{border-radius:11px;white-space:normal}
+ .tokens{gap:3px}
+ .tokens span{font-size:10px;padding:4px 6px}
+ .pairJump{padding:7px 12px;font-size:12px}
+ .albumSplit{display:block}
+ .copies{max-height:21vh}
+ .vault .runes{gap:5px}
+ .vault .runes button{padding:8px 12px;font-size:12px}
+ .touch #omen{bottom:6px}
+ .touch.riding #omen{bottom:72px}
+}
+
+/* The token and its contract share a palette with the seasonal cards. */
+.window.pactWindow{width:min(736px,100%);background:#211734}
+.pactWindow .heading{background:linear-gradient(125deg,#27193d,#4c306c)}
+.pactWindow .body{color:#fffaf2;background:radial-gradient(ellipse at 32% 46%,#56346c,#211734 74%)}
+.binding{display:grid;align-items:center;grid-template-columns:1.12fr 1fr;gap:12px}
+.constellation{position:relative;isolation:isolate;aspect-ratio:1;width:min(100%,53vh);margin:auto;border-radius:50%;background:radial-gradient(closest-side,#fff2c529 12%,transparent 40%,var(--s) 84%,transparent 85%)}
+.constellation canvas{position:absolute;inset:14%;width:72%;height:72%;touch-action:none;cursor:grab}
+.constellation svg,#pactNeedle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pactNeedle i{position:absolute;top:6%;left:50%;translate:-50% -50%;width:5%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 0 8px 4px #84edff,0 0 18px #85f8fe}
+.aligned #pactNeedle i{box-shadow:0 0 10px 5px #ffd87e,0 0 23px #ffe39d}
+#pactState{position:absolute;bottom:11%;left:50%;translate:-50%;color:#efe9ff;border:1px solid #e4d6fe4a;background:#281e3fe8;padding:4px 10px;border-radius:18px;font-size:12px;white-space:nowrap;pointer-events:none}
+.aligned #pactState{background:#ffe7a8;color:#40294a}
+.pactActions,.signedBody{text-align:center}
+.pactActions #pactTip,.pactBio{color:#fff7ee;font-size:14px;line-height:1.6}
+#pactMarks,#pactSteps,.pactSeats{display:flex;gap:10px;justify-content:center}
+#pactMarks i{font:700 22px var(--serif);width:45px;height:45px;border:1px solid #ead4ff6b;border-radius:50%;display:grid;place-items:center;color:#e0ccee}
+#pactMarks .set{background:#ffdf87;color:#361641;box-shadow:0 0 14px #ffcb6260}
+#pactHint{display:block;font-size:12px;color:#eddaf3;min-height:26px}
+#pactSteps button,#pactToggle{padding:7px 13px;color:#e3dcfa;font-size:13px;border-radius:16px;background:#ffffff17}
+#pactToggle{background:none;text-decoration:underline;text-underline-offset:4px}
+.pactActions .primary{background:linear-gradient(90deg,#ffdf85,#ffeac0);color:#362043;display:block;width:100%;margin:9px 0}
+.pactBio{border-top:1px solid #fff2;padding:12px 0 0;margin-top:10px;font-size:13px}
+.pactBio b{color:#ffdf90}
+.pactSeats button{background:#f1eaf6;color:#452055;flex:1;display:grid;gap:3px;padding:9px 2px;font-size:13px;border-radius:12px}
+.signedBody>small{display:block;color:#756781;font-size:12px;margin:7px 0 12px}
+.signedBody p{margin:.5em 0}
+.signedBody .godView canvas{height:min(23vh,190px)}
+@media(max-width:600px){
+ .binding{grid-template-columns:1fr;gap:4px}
+ .constellation{width:min(100%,34vh)}
+ #pactMarks i{width:32px;height:32px;font-size:16px}
+ .pactActions #pactTip{margin:8px 0}
+ .pactBio{font-size:12px}
+}

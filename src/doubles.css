@@ -1,0 +1,133 @@
+/* 双打联赛 */
+.pairSheet .body{background:linear-gradient(155deg,#fff7e8,#fffdfa 36%,#f7effb)}
+.pairList,.pairBench{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,254px),1fr));gap:9px}
+.pairList button,.pairBench button,.pairRoster>button,.pairFace{display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:10px;border-radius:15px;gap:8px;border:1px solid #e6ddec;background:#fff;box-shadow:0 3px 9px #51397607}
+.pairList button:hover,.pairBench button:hover,.pairRoster button:hover{border-color:#8253b9}
+.pairSheet :is(.pairList,.pairRoster,.pairBench) span{display:grid}
+.pairSheet :is(.pairList,.pairRoster,.pairBench) small{color:#716381}
+.pairSheet :is(.pairList,.pairRoster,.pairBench) em{font:700 12px system-ui;color:#705080}
+.pairList strong,.pairBench em{margin-left:auto;padding-right:3px;font-size:12px;color:#683695}
+.pairList .pairBeat{background:#edfcf5;border-color:#b4e9d9}
+.pairBeat strong{color:#126451}
+.pairDraft{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pairDraft .pairRoster{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pairFace{background:#fff3e0}
+.pairSheet .pairChosen,.pairMoves .pairChosen{background:#eee4ff;border-color:#8f60bd;box-shadow:0 0 0 1px #9164cb}
+.pairLaunch{position:sticky;top:-21px;z-index:1;background:linear-gradient(125deg,#2f1d55,#43396c);color:#fff;margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:14px}
+.pairLaunch small{display:block;color:#ede6ff;margin-top:3px}
+.pairLaunch .primary,.pairFoot .primary{background:linear-gradient(140deg,#ffedb7,#ffba60);color:#301d49}
+.pairVictors{display:flex;align-items:center;justify-content:center}
+.pairVictors .portrait.hero{width:42%;max-width:14vh}
+#overlay.pairOverlay{padding:12px;background:#130d2ad9}
+.window.pairStage{width:min(1080px,100%);height:min(780px,100dvh - 24px);max-height:none;min-height:400px;background:#22193b;color:white;border:1px solid #ffdf9b70}
+.pairRound,.pairPlan,.pairInstruction,.pairFoot{display:flex;align-items:center;gap:12px}
+.pairRound{padding:10px 17px;background:linear-gradient(124deg,#362056,#5b3586)}
+.pairRound h2{font:700 20px/1.35 var(--serif);margin-right:auto}
+.pairRound span{background:#1b153a77;border-radius:22px;padding:5px 11px;color:#ffdf95}
+.pairRound button,.pairFoot button{background:#ffffff1a;border:1px solid #ffffff38;padding:6px 14px;border-radius:22px;font-size:13px}
+.pairPlan{justify-content:space-between;font-size:13px;background:#19142d;color:#e5dbff;padding:7px 18px}
+.pairPlan b{color:#ffdf95}
+.pairViewport{position:relative;overflow:hidden;flex:1;min-height:90px;--aura:#ffd28f;--skyline:#b6848c;background:radial-gradient(ellipse at 50% 66%,var(--aura) -16%,transparent 57%),linear-gradient(#30224c,var(--skyline) 58%,#473056 60%,#1b122d)}
+.pairViewport[data-sky=rain]{--aura:#8fffe2;--skyline:#518496}
+.pairViewport[data-sky=storm]{--aura:#b299ff;--skyline:#573c82}
+.pairViewport[data-sky=snow]{--aura:#d8f3ff;--skyline:#6791ad}
+.pairViewport[data-sky=fog]{--aura:#dae0e4;--skyline:#8e8aa2}
+.pairViewport.pairVault{background:radial-gradient(ellipse at 50% 34%,#c89060 -15%,#513365 27%,#12102d 65%),#16102d}
+.pairViewport canvas{display:block;width:100%;height:100%}
+.pairFloat{position:absolute;top:18%;font:800 26px/1 system-ui;color:#fff8aa;text-shadow:0 2px 3px #290d39;translate:-50% 0;pointer-events:none}
+.pairFloat.loss{color:white}
+.pairMeters{background:linear-gradient(180deg,#180d2b,#25153e);padding:8px 15px 10px;display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pairMeters button{--team:#76ead8;display:grid;gap:3px;grid-template-columns:auto auto;text-align:left;justify-content:stretch;padding:7px 11px;background:#173643;border:1px solid #fff2;color:white;border-radius:14px}
+.pairMeters .pairAway{--team:#ffb781;background:#4a2942}
+.pairMeters button:disabled{opacity:.78}
+.pairMeters button.lit{border-color:var(--team);box-shadow:0 0 0 1px var(--team)}
+.pairMeters span,.pairMeters button>i{grid-column:1/-1}
+.pairMeters span{display:flex;align-items:center;gap:6px}
+.pairMeters em{background:var(--team);font:800 11px system-ui;color:#22153a;border-radius:50%;text-align:center;width:17px;line-height:17px}
+.pairMeters strong{font-size:12px;color:var(--team);justify-self:end}
+.pairMeters button>i{background:#130f2699;height:5px;border-radius:4px;overflow:hidden}
+.pairMeters i i{background:var(--team);height:100%;display:block}
+.pairConsole{padding:12px 20px;display:grid;gap:10px}
+.pairInstruction{justify-content:space-between;flex-wrap:wrap}
+.pairInstruction b{color:#ffe493}
+.pairInstruction span,.pairFoot span{color:#eee6ff;font-size:13px}
+.pairMoves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.pairMoves button{border-radius:13px;background:#fff9f3;color:#3c2351;display:grid;padding:9px 5px;gap:1px}
+.pairMoves button:nth-child(3){background:#ffdea8}
+.pairMoves button:nth-child(4){background:#c4f3e7}
+.pairMoves button:nth-child(5){background:#d8eaff}
+.pairMoves button.pairChosen{box-shadow:0 0 0 2px #302052,0 0 0 4px #ffe980}
+.pairMoves :disabled{opacity:.46}
+.pairFoot{justify-content:flex-end}
+.pairFoot span{margin-right:auto}
+.pairFoot .primary{padding:9px 24px;background:linear-gradient(140deg,#ffedb7,#ffba60)}
+.pairPlayback{height:128px;display:grid;place-items:center;color:#ffe091;font-size:16px}
+.pairMask{position:absolute;z-index:2;inset:0;background:#100c2ab8;display:grid;place-items:center;padding:14px;overflow:auto}
+.pairMask>div{max-width:465px;color:var(--ink);background:var(--paper);border-radius:20px;padding:22px;font-size:14px;line-height:1.65}
+.pairMask p{margin:10px 0}
+.pairMask .primary{margin:8px}
+@media(max-width:880px){
+ .pairDraft{grid-template-columns:1fr;gap:10px}
+ .pairLaunch{top:-14px}
+ .pairMeters button{grid-template-columns:1fr;justify-items:start;padding:6px 8px}
+ .pairMeters button>i{width:100%}
+ .pairMeters button strong{justify-self:start}
+}
+@media(max-width:615px){
+ .pairRoster .portrait{width:37px}
+ .pairRoster :is(b,small){font-size:11px}
+ .pairLaunch{font-size:12px;padding:9px;gap:5px}
+ .pairLaunch small{font-size:10px}
+ .pairLaunch .primary{padding:9px;font-size:12px}
+ .pairSheet .pairRoster>button,.pairFace{gap:4px;padding:6px}
+ .pairRound{gap:5px;padding:9px;font-size:11px}
+ .pairRound h2{font-size:14px}
+ .pairRound span{padding:4px 5px}
+ .pairRound button{font-size:11px;padding:5px 7px}
+ .pairMeters{gap:5px;padding:6px 6px 9px}
+ .pairMeters button{font-size:11px;padding:6px 4px;border-radius:10px}
+ .pairMeters span{gap:2px}
+ .pairMeters :is(small,strong),.pairMoves small{font-size:10px}
+ .pairMeters em{font-size:9px;width:13px;line-height:13px}
+ .pairMoves button{font-size:12px;padding:8px 3px;border-radius:9px;white-space:normal;line-height:1.4}
+ .pairMoves{gap:5px}
+ .pairInstruction{gap:4px;font-size:13px}
+ .pairInstruction span,.pairPlan,.pairFoot span{font-size:11px}
+ .pairConsole{padding:9px}
+ .pairFoot,.pairPlan{gap:6px}
+ .pairPlan{padding:6px 9px}
+ .pairFoot button,.pairFoot .primary{font-size:12px;padding:7px 10px}
+ .pairFoot span{max-width:47%}
+ .pairMask>div{padding:15px}
+ .pairPlayback{height:147px}
+}
+@media(max-width:615px),(max-height:575px){
+ #overlay.pairOverlay{padding:0}
+ .window.pairStage{height:100dvh;min-height:340px;border-radius:0;border:none}
+}
+@media(max-height:575px) and (min-width:616px){
+ .pairConsole{gap:6px;padding:6px 10px 8px}
+ .pairRound,.pairPlan{padding:4px 12px;font-size:12px}
+ .pairRound h2{font-size:16px}
+ .pairMeters{padding:4px 9px;gap:6px}
+ .pairMeters button{display:flex;flex-wrap:wrap;gap:3px 7px;font-size:11px;padding:4px 8px;justify-content:flex-start}
+ .pairMeters button>i{order:4;width:100%}
+ .pairMeters strong{width:100%}
+ .pairMeters small,.pairMeters strong{font-size:10px}
+ .pairMoves button{font-size:12px;padding:3px}
+ .pairMoves small,.pairFoot span{font-size:11px}
+ .pairFoot .primary,.pairFoot button{font-size:11px;padding:4px 10px}
+ .pairInstruction,.pairInstruction span{font-size:12px}
+ .pairPlayback{height:90px}
+}
+.pairViewport canvas{cursor:pointer}
+.pairConsole:has(.pairPlayback){grid-template-rows:1fr}
+.pairConsole .pairPlayback{height:auto}
+@media(max-width:380px){
+ .pairMeters button{font-size:10px;padding-inline:3px}
+ .pairMeters button span b,.pairMeters button strong{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .pairMeters button span{min-width:0;gap:1px}
+ .pairMeters button em{flex:none}
+ .pairMoves b{font-size:11px}
+ .pairFoot button,.pairFoot .primary{padding-inline:7px}
+}
